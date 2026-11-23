@@ -423,7 +423,7 @@ function ciphSearchMark(name, q) {
 // render pass instead of growing another curCat === "X" branch per category
 // that wants this treatment.
 var cipherCatSpecial = {
-	"Elizabethan": {
+	"Archaic": {
 		note: "Archaic English from the 15-1600s:",
 		groups: [
 			{ note: "Cyphers attributed to Francis Bacon:", names: ["Bacon Kaye", "Modern Kaye"] }

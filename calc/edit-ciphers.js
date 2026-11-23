@@ -167,7 +167,7 @@ function addNewCipherAction(updCiphCol = false) { // update existing cipher if I
 	var custName = document.getElementById("custCipherNameInput").value.trim()
 	// console.log(custName)
 	var custCat = document.getElementById("custCipherCatInput").value
-	// console.log(custCat)
+	if (typeof canonicalCipherCategory === "function") custCat = canonicalCipherCategory(custCat)
 
 	var alphabet = document.getElementById("custCipherAlphabet").value
 	var charsArr = []; var tmp = 0 // array with charcodes
@@ -185,6 +185,18 @@ function addNewCipherAction(updCiphCol = false) { // update existing cipher if I
 	valArr = valArr.splice(0, charsArr.length) // use assigned values only (remove all extra)
 	// console.log(valArr)
 
+	// These newly shipped names always identify their shipped definitions.
+	// Preserve a differing member cipher under a collision-safe custom name;
+	// rebuild an identical one from the shipped definition.
+	var canonicalDef = null
+	if (typeof isCanonicalCipherName === "function" && isCanonicalCipherName(custName)) {
+		var shippedDef = builtinCipherDef(custName)
+		if (shippedDef !== null) {
+			if (!sameCipherTable({ cArr: charsArr, vArr: valArr }, shippedDef)) custName = customCipherName(custName)
+			else { canonicalDef = shippedDef; custCat = shippedDef[1] }
+		}
+	}
+
 	// check if cipher has to be replaced/updated
 	var replaceID = -1
 	for (i = 0; i < cipherList.length; i++) {
@@ -196,6 +208,7 @@ function addNewCipherAction(updCiphCol = false) { // update existing cipher if I
 	if (replaceID > -1) { // cipher needs to be updated (retain colors)
 		if (!updCiphCol) { custCipher = new cipher(custName, custCat, cipherList[replaceID].H, cipherList[replaceID].S, cipherList[replaceID].L, charsArr, valArr, ignoreDiarciticsCustom, true, caseSensitiveCustom) }
 		else { custCipher = new cipher(custName, custCat, getRndIndex(rndCol.H), getRndIndex(rndCol.S), getRndIndex(rndCol.L), charsArr, valArr, ignoreDiarciticsCustom, true, caseSensitiveCustom) }
+		if (canonicalDef !== null) custCipher = shippedCipherWithState(canonicalDef, custCipher.H, custCipher.S, custCipher.L, cipherList[replaceID].enabled)
 		if (cipherList[replaceID].cipherCategory == custCat) { // same category
 			cipherList[replaceID] = custCipher // replace existing cipher
 		} else if (cCat.indexOf(custCat) > -1) { // other existing category
@@ -211,6 +224,7 @@ function addNewCipherAction(updCiphCol = false) { // update existing cipher if I
 	} else { // use random colors
 		// custCipher = new cipher(custName, custCat, rndInt(0, 360), rndInt(0, 68), rndInt(53, 67), charsArr, valArr, ignoreDiarciticsCustom, true, caseSensitiveCustom)
 		custCipher = new cipher(custName, custCat, getRndIndex(rndCol.H), getRndIndex(rndCol.S), getRndIndex(rndCol.L), charsArr, valArr, ignoreDiarciticsCustom, true, caseSensitiveCustom)
+		if (canonicalDef !== null) custCipher = shippedCipherWithState(canonicalDef, custCipher.H, custCipher.S, custCipher.L, custCipher.enabled)
 		if (cCat.indexOf(custCat) > -1) { // existing category
 			for (i = cipherList.length-1; i > -1; i--) { // go in reverse order
 				// insert after last cipher in that category
