@@ -11,7 +11,7 @@
 </script>
 <title>Sign in | Cyphers</title>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="shortcut icon" type="image/x-icon" href="res/favicon.png">
 
@@ -19,11 +19,13 @@
 <script src="lib/supabase.min.js?v=20260809a"></script>
 
 <link rel="stylesheet" type="text/css" href="calc/styles.css?v=20260809a">
-<link rel="stylesheet" type="text/css" href="auth/auth.css?v=20260809a">
+<link rel="stylesheet" type="text/css" href="auth/auth.css?v=2e80ad2c55945b6b">
 
 <script src="auth/supabase-config.js?v=20260809a"></script>
-<script src="auth/auth.js?v=20260809a"></script>
+<script src="auth/auth.js?v=c2a3020929cbbbd6"></script>
 <script src="auth/auth-ui.js?v=dac51fff8196061d"></script>
+<script src="auth/captcha.js?v=9de7c499c62c1f83"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=captchaInit&render=explicit" async defer></script>
 </head>
 
 <body>
@@ -53,6 +55,7 @@
 				<div id="passwordErr" class="authFieldErr hideValue"></div>
 			</div>
 
+			<div id="captcha" class="authCaptcha"></div>
 			<button class="authBtn" type="submit" id="loginBtn">Sign in</button>
 		</form>
 
