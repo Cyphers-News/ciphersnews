@@ -12,6 +12,8 @@
 <title>Calculator</title>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<style id="frameGuard">html{display:none!important}</style>
+<script>(function(){var ok=false;try{ok=(window.self===window.top)||(window.top.location.origin===window.location.origin)}catch(e){}if(ok){var g=document.getElementById("frameGuard");if(g)g.parentNode.removeChild(g)}else{try{window.top.location=window.location.href}catch(e){}}})()</script>
 <meta name="viewport" content="width=520, maximum-scale=1, user-scalable=no">
 <link rel="shortcut icon" type="image/x-icon" href="res/favicon.png">
 
@@ -129,11 +131,11 @@ $(window).on("load", function(){
 
 <span id="loadPanel"></span>
 
-<script src="calc/breakdown.js?v=20260809a"></script>
+<script src="calc/breakdown.js?v=3ee8163688b4c795"></script>
 
 <script src="calc/highlighter.js?v=20260809a"></script>
-<script src="calc/export.js?v=20260809a"></script>
-<script src="calc/export-csv.js?v=e8737b92085183d0"></script>
+<script src="calc/export.js?v=6def75b722500509"></script>
+<script src="calc/export-csv.js?v=42611acabbd61f2b"></script>
 <script src="calc/num-prop.js?v=20260809a"></script>
 <script src="calc/edit-ciphers.js?v=dab12b8a2a491d87"></script>
 <script src="calc/date-calc.js?v=20260809a"></script>
