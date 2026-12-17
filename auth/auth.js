@@ -20,6 +20,7 @@ var authReady = false
 // ---- client -----------------------------------------------------------
 
 function getAuthClient() {
+	if (typeof AUTH_RETIRED !== "undefined" && AUTH_RETIRED === true) return null
 	if (authClient !== null) return authClient
 	if (typeof supabase === "undefined" || !authIsConfigured()) return null
 	authClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -44,7 +45,20 @@ function fireAuthReady() {
 	while (authReadyCallbacks.length) authReadyCallbacks.shift()(authUser)
 }
 
+// A session saved by this site before accounts moved to cyphers.news would
+// otherwise sit in localStorage for good, refresh token and all, with nothing
+// here ever using it again. supabase-js keeps it under sb-<project>-auth-token.
+function authForgetOldSession() {
+	try {
+		for (var i = window.localStorage.length - 1; i >= 0; i--) {
+			var k = window.localStorage.key(i)
+			if (k && /^sb-[a-z0-9]+-auth-token/.test(k)) window.localStorage.removeItem(k)
+		}
+	} catch (e) { /* storage blocked: nothing to forget */ }
+}
+
 function initAuth() {
+	if (typeof AUTH_RETIRED !== "undefined" && AUTH_RETIRED === true) authForgetOldSession()
 	var client = getAuthClient()
 	if (client === null) { fireAuthReady(); return }
 

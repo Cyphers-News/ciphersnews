@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <head>
+<script>
+// Accounts moved to cyphers.news (December 2026). A sign-in or password-reset
+// link that still lands here carries its tokens after the #: a reset goes on to
+// cyphers.news with them, any other sign-in goes to its log-in page, and the
+// tokens never stay in this page's address bar or reach the analytics below.
+(function(){var h=location.hash;if(!/[#&](access_token|refresh_token|error_description)=/.test(h))return;location.replace("https://cyphers.news/"+(/[#&]type=recovery(&|$)/.test(h)?"reset-password"+h:"login"))})()
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R3NX6SNEWQ"></script>
 <script>
@@ -11,7 +18,7 @@
 </script>
 <title>Calculator</title>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://nominatim.openstreetmap.org https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self'; base-uri 'none'; object-src 'none'">
 <style id="frameGuard">html{display:none!important}</style>
 <script>(function(){var ok=false;try{ok=(window.self===window.top)||(window.top.location.origin===window.location.origin)}catch(e){}if(ok){var g=document.getElementById("frameGuard");if(g)g.parentNode.removeChild(g)}else{try{window.top.location=window.location.href}catch(e){}}})()</script>
 <meta name="viewport" content="width=520, maximum-scale=1, user-scalable=no">
@@ -29,7 +36,6 @@
 <link rel="stylesheet" type="text/css" href="calc/numogram.css?v=20260921a">
 
 <script src="lib/jquery.min.js?v=20260809a"></script>
-<script src="lib/supabase.min.js?v=20260809a"></script>
 <!-- html2canvas v1.0.0-alpha.12 -->
 
 <script src="calc/gematria.js?v=20260809a"></script>
@@ -142,10 +148,8 @@ $(window).on("load", function(){
 <script src="calc/astrology.js?v=20260809a"></script>
 <script src="calc/numogram.js?v=20260921a"></script>
 <script src="calc/profile-tab.js?v=20260809a"></script>
-<script src="calc/profile-chart.js?v=20260809a"></script>
-<script src="calc/friends-tab.js?v=20260809a"></script>
 <script src="calc/database.js?v=20260809a"></script>
-<script src="calc/quick-guide.js?v=41cfd232bdf4b157"></script>
+<script src="calc/quick-guide.js?v=04c5376e0faa1b16"></script>
 
 <script src="calc/localstorage.js?v=654da28095c671b6"></script>
 <script src="calc/encoding.js?v=20260809a"></script>
@@ -156,15 +160,9 @@ $(window).on("load", function(){
 <!-- after every script that declares an option, before anything that restores one -->
 <script src="calc/reset-defaults.js?v=146b7d7fb4b480ab"></script>
 
-<script src="auth/supabase-config.js?v=20260809a"></script>
-<script src="auth/auth.js?v=badb87dc73bbd3b2"></script>
-<script src="auth/auth-ui.js?v=dac51fff8196061d"></script>
-<script src="auth/history-sync.js?v=609d5aa2e0ce9e07"></script>
-<script src="auth/workspace-sync.js?v=984ac2ce29df437e"></script>
-<script src="auth/profile-features.js?v=20260809a"></script>
-<script src="auth/friends.js?v=20260809a"></script>
-<script src="auth/chat.js?v=20260809a"></script>
-<script src="auth/admin.js?v=b6d8c9add92aa8b4"></script>
+<script src="auth/supabase-config.js?v=d8019349e542881a"></script>
+<script src="auth/auth.js?v=6e9565985f19070d"></script>
+<script src="auth/auth-ui.js?v=3e6f1c68b621694d"></script>
 <script src="lib/html2canvas.min.js?v=20260809a"></script>
 
 <!-- Initialzie the calculator.  This needs to run before loading a database or theme. -->

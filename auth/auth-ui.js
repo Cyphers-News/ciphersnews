@@ -63,6 +63,17 @@ function renderAuthNav() {
 	var area = document.getElementById("authNavArea")
 	if (area === null) return
 
+	// Accounts moved to cyphers.news (December 2026). Login, the name, Clear,
+	// Admin and Logout are one link there now, in the style the Login link had,
+	// so this calculator never asks anyone to sign in. Narrow screens get the
+	// short label (the nav's own labFull/labShort rule), so the row wraps no
+	// further than it did with "Login".
+	if (typeof AUTH_RETIRED !== "undefined" && AUTH_RETIRED === true) {
+		area.innerHTML = '<a class="authNavLink authNavPrimary" href="https://cyphers.news/login" title="Accounts live on cyphers.news now">'
+			+ '<span class="labFull">Log in on cyphers.news &#8599;</span><span class="labShort">Login &#8599;</span></a>'
+		return
+	}
+
 	if (!authIsConfigured()) {
 		area.innerHTML = '<span class="authNavNote" title="Add your project URL and anon key in auth/supabase-config.js">Auth not configured</span>'
 		return

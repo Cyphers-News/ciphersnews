@@ -29,3 +29,9 @@ function authIsConfigured() {
 	return SUPABASE_URL.indexOf("YOUR-PROJECT-REF") === -1 &&
 	       SUPABASE_ANON_KEY.indexOf("YOUR-PUBLISHABLE") === -1
 }
+
+// Accounts moved to cyphers.news in December 2026. While this is true the
+// calculator never makes a Supabase client: no sign-in, no session restore, no
+// sync, no uploads, nothing sent to the database from this site. The account
+// button is one link to cyphers.news instead.
+var AUTH_RETIRED = true

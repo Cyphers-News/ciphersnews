@@ -189,6 +189,10 @@ test('every html history-sync reference uses the production content hash', () =>
     const html = fs.readFileSync(path.join(root, name), 'utf8');
     return Array.from(html.matchAll(/auth\/history-sync\.js\?v=([a-f0-9]+)/g), match => ({ name, key: match[1] }));
   });
-  assert.ok(consumers.length > 0, 'at least one served consumer must be found');
+  // Accounts moved to cyphers.news (December 2026). With AUTH_RETIRED set in
+  // auth/supabase-config.js no page loads history-sync.js, so none is the right
+  // count; a page that loads it again must still use the production hash.
+  const retired = /var AUTH_RETIRED = true/.test(fs.readFileSync(path.join(root, 'auth', 'supabase-config.js'), 'utf8'));
+  if (!retired) assert.ok(consumers.length > 0, 'at least one served consumer must be found');
   assert.deepEqual(consumers.map(consumer => consumer.key), consumers.map(() => hash));
 });

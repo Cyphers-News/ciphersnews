@@ -222,44 +222,11 @@ var quickGuideTopics = [
 },
 
 { id: "profile", label: "✅ Profile", html:
-	'<p class="qgMedium">Why make a FREE account?</p>'
-	+ '<p>The calculator works fully without one. An account is for keeping your work between visits and'
-	+ ' across devices. There is no cost, no card and no limit on the free features.</p>'
-
-	+ '<p class="qgMedium">Membership perks</p>'
-	+ '<ul>'
-	+ '<li><span class="qgBold">&#128190; Your history is saved.</span> Phrases survive a refresh instead of vanishing,'
-	+ ' and follow you to every device you sign in on.</li>'
-	+ '<li><span class="qgBold">&#9881; Your workspace is default.</span> Enabled cyphers, colours, custom cyphers and'
-	+ ' code rain settings load exactly as you left them.</li>'
-	+ '<li><span class="qgBold">&#128269; Search what you decoded.</span> Saved entries are searchable, so you can look'
-	+ ' back through every term you have run instead of typing it out again.</li>'
-	+ '<li><span class="qgBold">&#127942; Climb the leaderboard.</span> Publish the phrases you choose and see the top'
-	+ ' contributors ranked. Only usernames are ever shown, never email addresses.</li>'
-	+ '<li><span class="qgBold">&#127912; Custom avatar.</span> Upload your own picture for your profile and the leaderboard.</li>'
-	+ '<li><span class="qgBold">&#128451; Presets.</span> Save named sessions - a set of enabled cyphers, colours, custom'
-	+ ' cyphers and code rain settings - and switch between them in one click.</li>'
-	+ '</ul>'
-
-	+ '<p class="qgMedium">The Profile tab</p>'
-	+ '<ul>'
-	+ '<li><span class="qgBold">Saved Entries</span> - everything you have looked up, searchable, and the place you'
-	+ ' publish a phrase from.</li>'
-	+ '<li><span class="qgBold">Presets</span> - create, load, overwrite and delete named sessions.</li>'
-	+ '<li><span class="qgBold">My Submissions</span> - what you have published, and a withdraw button for each.</li>'
-	+ '<li><span class="qgBold">Leaderboard</span> - the ranked contributors.</li>'
-	+ '<li><span class="qgBold">Account</span> - display name, avatar and sign out.</li>'
-	+ '</ul>'
-
-	+ '<p class="qgMedium">Publishing rules</p>'
-	+ '<ul>'
-	+ '<li>Nothing is published automatically. You opt in per phrase.</li>'
-	+ '<li>A phrase already in the <span class="qgBold">database</span> cannot be published - capitalisation is ignored,'
-	+ ' so a different case is still the same phrase.</li>'
-	+ '<li>A phrase someone else has already published cannot be published again.</li>'
-	+ '<li>Either way the entry turns <span class="qgBold">red</span> and tells you why.</li>'
-	+ '<li>You can withdraw anything you published at any time.</li>'
-	+ '</ul>'
+	'<p class="qgMedium">Accounts live on cyphers.news</p>'
+	+ '<p>Everything in this calculator works without an account, and it never asks for one.</p>'
+	+ '<p>Saved history across devices, presets, publishing phrases, the leaderboard, friends, chat and your'
+	+ ' profile all moved to <a href="https://cyphers.news/login">cyphers.news</a>. Log in there with the same'
+	+ ' email, Discord or Google account you used here: it is the same account, and nothing in it was lost.</p>'
 },
 
 { id: "options", label: "⚙ Options", html:
@@ -768,12 +735,9 @@ function displayContactPanel() {
 	o += '<p><span class="qgBold2">Contact Us</span></p>'
 	o += contactEmailList()
 
+	// Accounts moved to cyphers.news (December 2026), so nobody is signed in
+	// here any more: the addresses above are the way to reach us.
 	if (!signedIn) {
-		o += '<p class="qgIntro">Prefer the message form instead? Messages are sent from your account, so we know who to reply to and the form cannot be used for spam. Sign in and the box below will send.</p>'
-		o += '<div class="contactActions">'
-		o += '<a class="intBtn3" href="login.html">Sign in</a>'
-		o += '<a class="intBtn3" href="register.html">Create a free account</a>'
-		o += '</div>'
 		o += '</div>'
 		$(o).appendTo('body'); $('body').addClass('noScroll')
 		return

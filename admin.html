@@ -1,87 +1,20 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-R3NX6SNEWQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-R3NX6SNEWQ');
-</script>
-<title>Admin | Cyphers</title>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; object-src 'none'">
-<style id="frameGuard">html{display:none!important}</style>
-<script>(function(){var ok=false;try{ok=(window.self===window.top)||(window.top.location.origin===window.location.origin)}catch(e){}if(ok){var g=document.getElementById("frameGuard");if(g)g.parentNode.removeChild(g)}else{try{window.top.location=window.location.href}catch(e){}}})()</script>
+<title>Moved to cyphers.news</title>
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="shortcut icon" type="image/x-icon" href="res/favicon.png">
-
-<script src="lib/jquery.min.js?v=20260809a"></script>
-<script src="lib/supabase.min.js?v=20260809a"></script>
-
-<link rel="stylesheet" type="text/css" href="calc/styles.css?v=20260809a">
-<link rel="stylesheet" type="text/css" href="auth/auth.css?v=793a803fee63b950">
-<link rel="stylesheet" type="text/css" href="auth/admin.css?v=20260809a">
-
-<script src="auth/supabase-config.js?v=20260809a"></script>
-<script src="auth/auth.js?v=badb87dc73bbd3b2"></script>
-<script src="auth/auth-ui.js?v=dac51fff8196061d"></script>
-<script src="auth/captcha.js?v=9de7c499c62c1f83"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=captchaInit&render=explicit" async defer></script>
-<script src="auth/admin.js?v=b6d8c9add92aa8b4"></script>
-<script src="auth/admin-ui.js?v=20260809a"></script>
+<!-- Accounts moved to cyphers.news (December 2026). This page only forwards,
+     keeping the ?query and the #hash, because the sign-up and password-reset
+     emails sent from here carry their token after the #. -->
+<script>location.replace("https://cyphers.news/moderation" + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://cyphers.news/moderation"></noscript>
+<link rel="canonical" href="https://cyphers.news/moderation">
+<style>html{background:#000;color:#ccc;font:16px/1.5 system-ui,sans-serif}body{margin:0;padding:3em 1em;text-align:center}a{color:#7fd8ff}</style>
 </head>
-
 <body>
-
-	<a class="authBackBtn" href="index.html" onclick="authBackFlash(this)">&#8592; Back to the calculator</a>
-
-<div id="adminGate" class="adminGate">
-	<div class="adminLoading">Checking&hellip;</div>
-</div>
-
-<div id="adminPanel" class="adminPanel hideValue">
-	<div class="adminHead">
-		<div class="adminTitle">&#128737; Admin</div>
-		<div id="adminWho" class="adminDim"></div>
-	</div>
-	<div id="adminNav" class="adminNavRow"></div>
-	<div id="adminBody" class="adminBodyArea"></div>
-</div>
-
-<div id="adminToast" class="adminToast"></div>
-
-<script>
-// The panel is not shown to anyone who is not an admin - but that is a
-// courtesy, not the control. Every function it calls checks again in the
-// database, so typing this URL in gets you a page that can fetch nothing.
-requireAuth("login.html");
-
-$(document).ready(function () {
-	onAuthReady(function (user) {
-		if (user === null) return; // requireAuth is redirecting
-		adminCheckSelf().then(function (ok) {
-			var gate = document.getElementById("adminGate");
-			if (!ok) {
-				gate.innerHTML = '<div class="adminDenied">' +
-					'<div class="adminDeniedTitle">Administrators only</div>' +
-					'<div class="adminNote">This page is for site administrators. If you think that is wrong, ask an existing admin to check your account.</div>' +
-					'<a class="adminBtn" href="index.html">Back to the calculator</a></div>';
-				return;
-			}
-			gate.classList.add("hideValue");
-			document.getElementById("adminPanel").classList.remove("hideValue");
-			document.getElementById("adminWho").textContent =
-				"Signed in as " + (authDisplayName ? authDisplayName() : "");
-			adminIds();      // warm the badge list
-			adminRender();
-		}).catch(function (err) {
-			document.getElementById("adminGate").innerHTML =
-				'<div class="adminNote adminNoteBad">' + authEsc(err.message || String(err)) + '</div>';
-		});
-	});
-});
-</script>
-<div id="captcha" class="authCaptcha"></div>
+<p>Accounts live on cyphers.news now.</p>
+<p><a href="https://cyphers.news/moderation">Continue to cyphers.news</a></p>
 </body>
+</html>
